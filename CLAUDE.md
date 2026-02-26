@@ -50,3 +50,14 @@ Both students and supervisors have a `subfields::Vector{String}` (ordered prefer
 ## Workflow
 
 - Commit messages should be brief and should not include coauthorship statements.
+
+## Style
+
+- Blocks of code should be preceded by comments of the form
+```
+# ============ #
+# Comment here #
+# ============ #
+Note that the number of characters in the three lines are identical.
+The comment should briefly explain what the following code block does.
+```
