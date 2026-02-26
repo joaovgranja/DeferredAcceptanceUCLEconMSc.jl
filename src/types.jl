@@ -16,6 +16,8 @@ end
 
 @kwdef struct SupervisorPreference
     name::String
+    # Union{Nothing, Vector{String}} has no performance cost: Julia represents it efficiently since Vector is heap-allocated.
+    students::Union{Nothing, Vector{String}} = nothing
     subfields::Vector{String}
     field::String
 end
