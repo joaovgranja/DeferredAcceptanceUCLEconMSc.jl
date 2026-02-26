@@ -14,7 +14,7 @@ function reject!(
         # Sort students by preference
         sort!(
             supervisor_applicants,
-            lt = (x, y) -> compare( dict_student_preferences[x], dict_student_preferences[y], supervisor_preference )
+            lt = (x, y) -> compare_students( dict_student_preferences[x], dict_student_preferences[y], supervisor_preference )
         )
         rejected_students = @view supervisor_applicants[ (K+1):end ]
         for student ∈ rejected_students

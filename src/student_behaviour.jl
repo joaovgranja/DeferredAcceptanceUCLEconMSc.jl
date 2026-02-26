@@ -47,10 +47,9 @@ function apply_on_subfields(
     # Shuffle available supervisors not to penalise those that come early (though keys somewhat random)
     shuffle!( available_supervisors )
     # Sort available supervisors according to sub-field preferences.
-    # Just like supervisors compare students.
     sort!(
         available_supervisors,
-        lt = (x, y) -> compare( dict_supervisor_preferences[x], dict_supervisor_preferences[y], student_preference )
+        lt = (x, y) -> compare_on_subfields( dict_supervisor_preferences[x], dict_supervisor_preferences[y], student_preference )
     )
     # Take top supervisor
     next_application = available_supervisors[1]
