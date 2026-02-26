@@ -19,12 +19,12 @@ end
 
 # Implement comparisons of counterparts, to be used with sort!
 # See https://docs.julialang.org/en/v1/base/sort/#Sorting-Functions
-# The compare method should return true if counterpart1 is "worse than" to counterpart2. 
+# The compare method should return true if counterpart1 is preferred to counterpart2. 
 function compare(
-        counterpart1::Union{StudentPreference, SupervisorPreference},
-        counterpart2::Union{StudentPreference, SupervisorPreference},
+        counterpart1::T,
+        counterpart2::T,
         preference::Union{SupervisorPreference, StudentPreference}
-    )
+    ) where T <: Union{StudentPreference, SupervisorPreference}
     out = false
     @assert length( counterpart1.subfields ) == length( counterpart2.subfields )
     for ix ∈ 1:length( counterpart1.subfields )
